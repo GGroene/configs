@@ -32,6 +32,7 @@ vim.opt.virtualedit = "block"
 
 vim.opt.cursorline = true
 vim.opt.colorcolumn = "120"
+vim.opt.textwidth = 120
 
 vim.opt.winborder = 'rounded'
 

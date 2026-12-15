@@ -13,3 +13,7 @@ solaar -w hide -b solaar &
 # feh --bg-fill $HOME/.config/qtile/Wallpaper/Skyscraper.png &
 nitrogen --restore &
 redshift -l 51.5964:4.7889 &
+
+xset s 1800 1800
+xset s blank
+xset dpms 1800 1800 1800

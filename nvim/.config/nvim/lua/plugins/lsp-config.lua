@@ -28,6 +28,16 @@ return {
 				vim.lsp.config(server, { capabilities = capabilities })
 			end
 
+			vim.lsp.config("pylsp", {
+				settings = {
+					pylsp = {
+						plugins = {
+							pycodestyle = { maxLineLength = 120 },
+						},
+					},
+				},
+			})
+
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "LSP info hover" })
 			vim.keymap.set("n", "<leader>gd", require('telescope.builtin').lsp_definitions, { desc = "LSP goto definition" })
 			vim.keymap.set("n", "<leader>gi", require('telescope.builtin').lsp_implementations, { desc = "LSP goto implementations" })

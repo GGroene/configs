@@ -175,6 +175,7 @@ keys = [
     Key([mod], "d", lazy.spawn("scrcpy -m 1024"), desc=""),
     Key([mod], "b", lazy.spawn("zen-browser"), desc=""),
     Key([mod, "shift"], "d", lazy.spawn("discord"), desc=""),
+    Key([mod, "shift"], "v", lazy.spawn("code"), desc=""),
 ]
 
 # Add help key
@@ -615,6 +616,15 @@ bring_front_click = False
 # This basically puts your mouse in the center on the screen after you
 # switch to another workspace
 cursor_warp = False
+
+
+def _default_float(c):
+    # scrcpy sets a fixed aspect ratio hint, which the default rules treat as "float me"
+    if "scrcpy" in (c.get_wm_class() or []):
+        return False
+    return any(c.match(r) for r in layout.Floating.default_float_rules)
+
+
 floating_layout = layout.Floating(
     border_focus=color[6],
     border_normal=color[2],
@@ -622,7 +632,7 @@ floating_layout = layout.Floating(
     float_rules=[
         # Run the utility of `xprop` to see the
         # wm class and name of an X client.
-        *layout.Floating.default_float_rules,
+        Match(func=_default_float),
         Match(wm_class="confirmreset"),  # gitk
         Match(wm_class="makebranch"),  # gitk
         Match(wm_class="maketag"),  # gitk
