@@ -10,7 +10,7 @@ return {
 		"williamboman/mason-lspconfig.nvim",
 		lazy = false,
 		opts = {
-			ensure_installed = { "lua_ls", "eslint" },
+			ensure_installed = { "lua_ls", "eslint", "expert" },
 			auto_install = true,
 		},
 	},
@@ -22,7 +22,7 @@ return {
 
 			local servers = {
 				"ts_ls", "eslint", "jsonls", "html", "cssls", "lua_ls",
-				"pylsp", "jdtls", "gopls", "clangd", "zls", "rust_analyzer", "marksman",
+				"pylsp", "jdtls", "gopls", "clangd", "zls", "rust_analyzer", "marksman", "expert",
 			}
 			for _, server in ipairs(servers) do
 				vim.lsp.config(server, { capabilities = capabilities })
