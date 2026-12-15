@@ -10,7 +10,7 @@
     headset_per_zone_lighting, headset-signature-startup, headset-signature-shutdown, headset-signature-passive, logivoice-nr-state, logivoice-ng-state,
     logivoice-comp-state, logivoice-deesser-state, logivoice-depopper-state, logivoice-limiter-state, logivoice-hpf-state]
   _battery: 4096
-  _config_cookie: [143, 149]
+  _config_cookie: [238, 212]
   _modelId: B02340820000
   _sensitive: {divert-keys: false, hires-scroll-mode: false, hires-smooth-invert: ignore, hires-smooth-resolution: ignore, scroll-ratchet: false, smart-shift: false,
     thumb-scroll-mode: false}
