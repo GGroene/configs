@@ -32,6 +32,12 @@ from libqtile.lazy import lazy
 # from qtile_extras import widget
 from colors import Dracula as color
 import time
+from xcffib.xproto import xprotoExtension
+
+# Workaround: qtile 0.37.1 calls UnmapWindowUnchecked, missing in xcffib 1.11.0.
+# Remove once qtile is fixed.
+if not hasattr(xprotoExtension, "UnmapWindowUnchecked"):
+    xprotoExtension.UnmapWindowUnchecked = xprotoExtension.UnmapWindow
 
 mod = "mod4"  # aka Windows key
 mod1 = "mod1"  # alt key
