@@ -6,9 +6,9 @@ picom --daemon --config $HOME/.config/qtile/scripts/picom.conf &
 eval $(gnome-keyring-daemon --start) 
 # /usr/bin/emacs --daemon &
 "$HOME"/.screenlayout/layout.sh &
-nm-applet &
+nm-applet --indicator &
 blueman-applet &
-clipit &
+copyq &
 solaar -w hide -b solaar &
 # feh --bg-fill $HOME/.config/qtile/Wallpaper/Skyscraper.png &
 nitrogen --restore &

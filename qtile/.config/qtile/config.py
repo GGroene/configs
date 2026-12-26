@@ -30,6 +30,7 @@ from libqtile import bar, layout, qtile, widget
 from libqtile.config import Click, Drag, Group, Key, Match, hook, Screen
 from libqtile.lazy import lazy
 # from qtile_extras import widget
+from qtile_extras.widget import StatusNotifier
 from colors import Dracula as color
 import time
 from xcffib.xproto import xprotoExtension
@@ -446,10 +447,11 @@ def init_widgets_list():
         #     **spacer_length,
         #     ),
 
-        widget.Systray(
+        # Unlike Systray, this can be shown on multiple bars.
+        StatusNotifier(
             **deco,
             icon_size=18,
-            padding=1,
+            padding=3,
         ),
 
         # widget.Sep(
@@ -559,7 +561,6 @@ def init_widgets_screen1():
 
 def init_widgets_screen2():
     widgets_screen2 = init_widgets_list()
-    del widgets_screen2[10:12]
     return widgets_screen2
 
 
@@ -645,6 +646,7 @@ floating_layout = layout.Floating(
         Match(wm_class="ssh-askpass"),  # ssh-askpass
         Match(wm_class="steam"),  # steam
         Match(wm_class="blueman-manager"),  # blueman-manager
+        Match(wm_class="copyq"),  # clipboard manager
         Match(wm_class="sxiv"),  # sxiv
         Match(title="branchdialog"),  # gitk
         Match(title="pinentry"),  # GPG key password entry
